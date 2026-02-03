@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Be My Valentine 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f3d6d6;
+            font-family: "Comic Sans MS", cursive;
+            overflow: hidden;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh);
+            }
+            to {
+                transform: translateY(-10vh);
+            }
+        }
+
+        /* Card */
+        #card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 320px;
+            position: relative;
+        }
+
+        /* Your image */
+        .hero-img {
+            width: 220px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Text */
+        h2 {
+            color: #ff5c8a;
+            margin-bottom: 25px;
+            white-space: nowrap;
+            font-size: 20px;
+        }
+
+        /* Buttons */
+        button {
+            border: none;
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        /* Yes button */
+        #yes {
+            background: #ff5c8a;
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.15);
+        }
+
+        /* No button */
+        #no {
+            background: #ffd1dc;
+            color: #ff5c8a;
+            position: absolute;
+            left: 55%;
+            top: 75%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="card">
+
+    <!-- PUT YOUR IMAGE LINK BELOW -->
+    <img src="https://i.redd.it/who-came-first-bubu-dudu-or-milk-mocha-v0-zcg663n1gp6c1.jpg?width=900&format=pjpg&auto=webp&s=9a6749246c763646fcd37c9e0a22089e04d2bc8a" class="hero-img" />
+
+    <h2>AP will you be my Valentine? 💕</h2>
+
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no" onmouseover="dodge()">No</button>
+
+</div>
+<audio id="babySong" src="ronnetts-be-my-baby.mp3"></audio>
+
+<script>
+    /* Dodge button */
+    function dodge() {
+        const btn = document.getElementById("no");
+        const card = document.getElementById("card");
+
+        const maxX = card.clientWidth - btn.offsetWidth - 20;
+        const maxY = card.clientHeight - btn.offsetHeight - 20;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+
+    /* Yes click effect */
+    function yesClick() {
+        const song = document.getElementById("babySong");
+        song.currentTime = 0;
+        song.play();
+
+        alert("YAYYYYY 💖🥰");
+    }
+
+    /* Floating hearts generator */
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }, 500);
+</script>
+
+</body>
+</html>

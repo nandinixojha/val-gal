@@ -1,149 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <title>Be My Valentine 💖</title>
+<meta charset="UTF-8" />
+<title>Be My Valentine 💖</title>
 
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f3d6d6;
-            font-family: "Comic Sans MS", cursive;
-            overflow: hidden;
-        }
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Zalando+Sans&display=swap" rel="stylesheet">
 
-        /* Floating hearts background */
-        .heart {
-            position: absolute;
-            font-size: 20px;
-            animation: float 6s linear infinite;
-            opacity: 0.6;
-        }
+<style>
 
-        @keyframes float {
-            from {
-                transform: translateY(100vh);
-            }
-            to {
-                transform: translateY(-10vh);
-            }
-        }
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3d6d6;
+    font-family: 'Zalando Sans', system-ui, sans-serif;
+    overflow: hidden;
+}
 
-        /* Card */
-        #card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 25px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-            text-align: center;
-            width: 320px;
-            position: relative;
-        }
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.6;
+}
 
-        /* Your image */
-        .hero-img {
-            width: 220px;
-            border-radius: 20px;
-            margin-bottom: 15px;
-        }
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
 
-        /* Text */
-        h2 {
-            color: #ff5c8a;
-            margin-bottom: 25px;
-            white-space: nowrap;
-            font-size: 20px;
-        }
+/* Layout */
+.layout {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
 
-        /* Buttons */
-        button {
-            border: none;
-            padding: 12px 24px;
-            margin: 10px;
-            font-size: 16px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
+/* LEFT CARD */
+#card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    width: 420px;
 
-        /* Yes button */
-        #yes {
-            background: #ff5c8a;
-            color: white;
-        }
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
 
-        #yes:hover {
-            transform: scale(1.15);
-        }
+    transition: transform 0.8s ease;
+}
 
-        /* No button */
-        #no {
-            background: #ffd1dc;
-            color: #ff5c8a;
-            position: absolute;
-            left: 55%;
-            top: 75%;
-            transform: translate(-50%, -50%);
-        }
-    </style>
+
+/* Image */
+.hero-img {
+    width: 220px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+/* Title */
+h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #ff5c8a;
+    margin-bottom: 25px;
+    white-space: nowrap;
+    font-size: 32px;
+}
+
+/* Buttons */
+button {
+    font-family: 'Zalando Sans', sans-serif;
+    border: none;
+    padding: 14px 28px;
+    margin: 10px;
+    font-size: 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#yes {
+    background: #ff5c8a;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.12);
+}
+
+#no {
+    background: #ffd1dc;
+    color: #ff5c8a;
+    position: absolute;
+    left: 55%;
+    top: 75%;
+    transform: translate(-50%, -50%);
+}
+
+/* DATE BOX RIGHT */
+.date-box {
+    position: absolute;
+    left: calc(50% + 200px);
+    top: 50%;
+    transform: translateX(60px) scale(0.95);
+
+    width: 360px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+    opacity: 0;
+    transition: all 0.8s ease;
+}
+
+.date-box.show {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) scale(1);
+}
+
+.date-box h3 {
+    font-family: 'Dancing Script', cursive;
+    color: #ff5c8a;
+    margin-top: 0;
+    font-size: 34px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(255, 92, 138, 0.15);
+}
+
+/* Calendar */
+.calendar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.month {
+    font-weight: bold;
+}
+
+.day {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.highlight {
+    background: #ff5c8a;
+    color: white;
+}
+
+/* Date ideas */
+.idea {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: center;
+}
+
+.idea img {
+    width: 65px;
+    height: 65px;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+</style>
 </head>
 
 <body>
 
-<div id="card">
+<div class="layout">
 
-    <!-- PUT YOUR IMAGE LINK BELOW -->
-    <img src="https://i.redd.it/who-came-first-bubu-dudu-or-milk-mocha-v0-zcg663n1gp6c1.jpg?width=900&format=pjpg&auto=webp&s=9a6749246c763646fcd37c9e0a22089e04d2bc8a" class="hero-img" />
+    <!-- LEFT CARD -->
+    <div id="card">
 
-    <h2>AP will you be my Valentine? 💕</h2>
+        <img src="https://i.redd.it/who-came-first-bubu-dudu-or-milk-mocha-v0-zcg663n1gp6c1.jpg?width=900&format=pjpg&auto=webp&s=9a6749246c763646fcd37c9e0a22089e04d2bc8a"
+             class="hero-img" />
 
-    <button id="yes" onclick="yesClick()">Yes 💖</button>
-    <button id="no" onmouseover="dodge()">No</button>
+        <h2>AP, will you be my Valentine? 💕</h2>
+
+        <button id="yes" onclick="yesClick()">Yes 💖</button>
+        <button id="no" onmouseover="dodge()">No</button>
+
+    </div>
+
+    <!-- RIGHT DATE BOX -->
+    <div id="dateBox" class="date-box">
+
+        <h3>some cutu date ideas</h3>
+
+        <div class="calendar">
+            <div class="month">February</div>
+            <div class="day highlight">7</div>
+        </div>
+
+        <div class="idea">
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b" />
+            <div>
+                <b>Soka</b><br>
+                Japanese Cocktail Bar 
+            </div>
+        </div>
+
+        <div class="idea">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba" />
+            <div>
+                <b>Bean bag SkyCinema</b><br>
+                Love Aaj Kal 
+            </div>
+        </div>
+
+        <div class="idea">
+            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe"" />
+            <div>
+                <b>One8 Commune</b><br>
+                Khamiri Naan + Chole
+            </div>
+        </div>
+
+    </div>
 
 </div>
 <audio id="babySong" src="ronnetts-be-my-baby.mp3"></audio>
 
 <script>
-    /* Dodge button */
-    function dodge() {
-        const btn = document.getElementById("no");
-        const card = document.getElementById("card");
 
-        const maxX = card.clientWidth - btn.offsetWidth - 20;
-        const maxY = card.clientHeight - btn.offsetHeight - 20;
+function dodge() {
+    const btn = document.getElementById("no");
+    const card = document.getElementById("card");
 
-        const x = Math.random() * maxX;
-        const y = Math.random() * maxY;
+    const maxX = card.clientWidth - btn.offsetWidth - 20;
+    const maxY = card.clientHeight - btn.offsetHeight - 20;
 
-        btn.style.left = x + "px";
-        btn.style.top = y + "px";
-    }
+    btn.style.left = Math.random() * maxX + "px";
+    btn.style.top = Math.random() * maxY + "px";
+}
 
-    /* Yes click effect */
-    function yesClick() {
-        const song = document.getElementById("babySong");
-        song.currentTime = 0;
-        song.play();
+function yesClick() {
+    const song = document.getElementById("babySong");
+    song.currentTime = 0;
+    song.play();
+    
+    document.getElementById("card").style.transform =
+        "translate(calc(-50% - 300px), -50%)";
 
-        alert("YAYYYYY 💖🥰");
-    }
+    document.getElementById("dateBox").classList.add("show");
+}
 
-    /* Floating hearts generator */
-    setInterval(() => {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.innerHTML = "💖";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+/* Floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 4 + Math.random() * 4 + "s";
 
-        document.body.appendChild(heart);
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 500);
 
-        setTimeout(() => heart.remove(), 7000);
-    }, 500);
 </script>
 
 </body>
